@@ -33,7 +33,7 @@ Used libraries
 These libraries are not included in Verlihub source, they are installed separately and linked.
 When Verlihub is distributed in binary form together with these libraries, their licenses apply to them.
 
-* OpenSSL 3.x: Apache License 2.0
+* OpenSSL 3.x and 4.x: Apache License 2.0
 * OpenSSL 1.1.x: OpenSSL and SSLeay license
 * MariaDB Connector/C: GNU LGPL 2.1 or later
 * MySQL client library: GNU GPL 2 with Universal FOSS Exception

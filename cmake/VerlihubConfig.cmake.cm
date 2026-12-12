@@ -18,7 +18,7 @@
 
 # Verlihub package configuration, for building plugins outside of Verlihub source:
 #
-#	find_package(Verlihub 1.7 REQUIRED)
+#	find_package(Verlihub 2.0 REQUIRED)
 #	target_link_libraries(my_plugin Verlihub::verlihub)
 #
 # Verlihub::verlihub gives library, headers and defines that Verlihub headers depend on.

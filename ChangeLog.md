@@ -14,6 +14,7 @@
 * Upgrade from hub behind local TLS proxy sets listen_ip to 0.0.0.0 once
 * Configuration tls_listen_ip is empty by default, upgrade clears old value when no proxy uses it
 * Lua 5.5 support
+* OpenSSL 4 support
 * Consider users with hidden chat on welcome message
 * Multithreading for MySQL, host lookup and other slow work, configuration adv_worker_threads
 * Configuration use_banlist_cache, ban check on login without database query

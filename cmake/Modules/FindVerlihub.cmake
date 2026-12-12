@@ -34,5 +34,5 @@ if(Verlihub_FOUND)
 endif(Verlihub_FOUND)
 
 IF(Verlihub_FIND_REQUIRED) # note: verlihub_config script was removed, package configuration is installed instead
-	MESSAGE(FATAL_ERROR "[ ER ] Verlihub package configuration not found, please install Verlihub 1.7 or newer, or specify path: -DCMAKE_PREFIX_PATH=/path/to/verlihub")
+	MESSAGE(FATAL_ERROR "[ ER ] Verlihub package configuration not found, please install Verlihub 2.0 or newer, or specify path: -DCMAKE_PREFIX_PATH=/path/to/verlihub")
 ENDIF(Verlihub_FIND_REQUIRED)
