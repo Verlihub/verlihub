@@ -193,6 +193,7 @@
 * Replies to broadcast through bc_reply ignored private chat restrictions
 * Plugman commands !offplug and !replug could unload Plugman itself
 * Lua plugin could be unloaded from inside its own script call
+* Lua plugin loaded twice, from plugins folder and by Plugman, could crash hub
 * HTTP request from UnLoad of script during Lua plugin unload could crash hub
 * Trigger file path that was empty after filtering crashed hub
 * Lua call VH:GetUserHost with dns_lookup 0 blocked hub during lookup

@@ -48,7 +48,9 @@ cpiLua::cpiLua():
 {
 	mName = LUA_PI_IDENTIFIER;
 	mVersion = LUA_PI_VERSION;
-	me = this;
+
+	if (!me) // note: plugin loaded twice, for example from plugins folder and by plugman, is refused by manager and deleted, first one keeps running
+		me = this;
 }
 
 cpiLua::~cpiLua()
