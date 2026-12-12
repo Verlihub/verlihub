@@ -244,7 +244,8 @@ cTLSContext::tCertState cTLSContext::CertState(const string &cert, string &info)
 		BIO_free(mem);
 	}
 
-	const bool expired = (X509_cmp_current_time(X509_get0_notAfter(x509)) < 0);
+	int days = 0, secs = 0; // note: from now to expiry date, both are 0 or negative when it is over
+	const bool expired = (ASN1_TIME_diff(&days, &secs, NULL, X509_get0_notAfter(x509)) == 1) && (days <= 0) && (secs <= 0);
 	X509_free(x509);
 	return (expired ? eCS_EXPIRED : eCS_VALID);
 }
