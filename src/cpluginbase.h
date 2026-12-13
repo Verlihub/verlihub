@@ -24,9 +24,16 @@
 #include <string>
 #include "cobj.h"
 
+// note: version of plugin interface, raise it on every change of plugin classes that needs plugins to be built again, hub loads only plugins built with same number
+#define VH_PLUGIN_API_VERSION 1
+
 #ifndef REGISTER_PLUGIN
 #define REGISTER_PLUGIN(__classname)\
 	extern "C" {\
+		int get_plugin_api(void)\
+		{\
+			return VH_PLUGIN_API_VERSION;\
+		}\
 		nVerliHub::nPlugin::cPluginBase* get_plugin(void)\
 		{\
 			return new (__classname);\

@@ -1,4 +1,4 @@
-# Verlihub 2.0.0.0
+# Verlihub 2.0.0.1
 
 Verlihub is advanced NMDC+S protocol server for Linux and Windows operating systems that provides high level functionality such as:
 

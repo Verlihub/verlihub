@@ -1,3 +1,9 @@
+# 2.0.0.1
+
+## Fixed
+
+* Plugin built for older Verlihub could crash hub, now it is refused at load
+
 # 2.0.0.0
 
 ## Added

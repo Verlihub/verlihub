@@ -1,6 +1,6 @@
 /*
 	Copyright (C) 2003-2005 Daniel Muller, dan at verliba dot cz
-	Copyright (C) 2006-2025 Verlihub Team, info at verlihub dot net
+	Copyright (C) 2006-2026 Verlihub Team, info at verlihub dot net
 
 	Verlihub is free software; You can redistribute it
 	and modify it under the terms of the GNU General
@@ -97,6 +97,20 @@ bool cPluginLoader::Close()
 
 bool cPluginLoader::LoadSym()
 {
+	dlerror(); // reset
+	tcbGetPluginApiFunc api_func = tcbGetPluginApiFunc(dlsym(mHandle, "get_plugin_api"));
+	dlerror(); // note: missing function is not an error of its own, plugin is refused below
+	const int api = (api_func ? api_func() : 0);
+
+	if (api != VH_PLUGIN_API_VERSION) {
+		mError = "Plugin is built for another Verlihub version, build it again or remove it.";
+
+		if (ErrLog(0))
+			LogStream() << "Plugin refused: " << mFileName << " [ plugin interface version " << api << ", hub needs " << VH_PLUGIN_API_VERSION << " ]" << endl;
+
+		return false;
+	}
+
 	if (!mcbGetPluginFunc)
 		mcbGetPluginFunc = tcbGetPluginFunc(LoadSym("get_plugin"));
 
