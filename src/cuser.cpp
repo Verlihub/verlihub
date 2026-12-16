@@ -226,8 +226,8 @@ void cUser::DisplayInfo(ostream &os)
 	os << " [*] " << autosprintf(_("Client direct PM: %s"), ((this->mxConn->mFeatures & eSF_CCPM) ? _("Yes") : _("No"))) << "\r\n"; // ccpm
 	os << " [*] " << autosprintf(_("Client avatar: %s"), (this->mxConn->mAvatar.size() ? _("Yes") : _("No"))) << "\r\n"; // avatar
 
-	if (this->mxConn->mFdcxAddr.size())
-		os << " [*] " << autosprintf(_("FDCX address: %s"), this->mxConn->mFdcxAddr.c_str()) << "\r\n"; // fdcx wallet
+	if (this->mxServer && !this->mxServer->mC.disable_fdcx) // fdcx wallet, as payment link that clients can open
+		os << " [*] " << autosprintf(_("FDCX address: %s"), (this->mxConn->mFdcxAddr.size() ? ("fdcx:" + this->mxConn->mFdcxAddr).c_str() : _("Not set"))) << "\r\n";
 
 	if (this->mxConn->mRegInfo)
 		os << (*(this->mxConn->mRegInfo));

@@ -1,5 +1,9 @@
 # 2.0.0.1
 
+## Updated
+
+* How FDCX address is shown in user and hub information
+
 ## Fixed
 
 * Plugin built for older Verlihub could crash hub, now it is refused at load

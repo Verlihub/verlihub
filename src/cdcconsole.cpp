@@ -680,9 +680,6 @@ int cDCConsole::CmdMyIp(istringstream &cmd_line, cConnDC *conn)
 	os << " [*] " << autosprintf(_("Client TLS: %s"), (conn->mpUser->GetMyFlag(eMF_TLS) ? _("Yes") : _("No"))) << "\r\n"; // client tls
 	os << " [*] " << autosprintf(_("Client NAT: %s"), (conn->mpUser->GetMyFlag(eMF_NAT) ? _("Yes") : _("No"))) << "\r\n"; // client nat
 	os << " [*] " << autosprintf(_("Client IPv6: %s"), (conn->mAddrIP6.size() ? _("Yes") : _("No"))) << "\r\n"; // client ipv6
-	os << " [*] " << autosprintf(_("FDCX chain: %s"), ((conn->mFeatures & eSF_FDCX) ? _("Yes") : _("No"))) << "\r\n"; // fdcx
-	os << " [*] " << autosprintf(_("Client direct PM: %s"), ((conn->mFeatures & eSF_CCPM) ? _("Yes") : _("No"))) << "\r\n"; // ccpm
-	os << " [*] " << autosprintf(_("Client avatar: %s"), (conn->mAvatar.size() ? _("Yes") : _("No"))) << "\r\n"; // avatar
 
 	mOwner->DCPublicHS(os.str(), conn);
 	return 1;
@@ -844,10 +841,10 @@ int cDCConsole::CmdUInfo(istringstream &cmd_line, cConnDC *conn)
 	if (urls.size())
 		os << " [*] " << autosprintf(_("Secure: %s"), urls.c_str()) << "\r\n";
 
-	const string fdcx = mOwner->mFDCX.HubAddress(); // note: only a valid fdcx_address is shown, same one users get
-
-	if (fdcx.size())
-		os << " [*] " << autosprintf(_("FDCX address: %s"), fdcx.c_str()) << "\r\n";
+	if (!mOwner->mC.disable_fdcx) {
+		const string fdcx = mOwner->mFDCX.HubAddress(); // note: only a valid fdcx_address is shown, same one users get, as payment link that clients can open
+		os << " [*] " << autosprintf(_("FDCX address: %s"), (fdcx.size() ? ("fdcx:" + fdcx).c_str() : _("Not set"))) << "\r\n";
+	}
 
 	os << " [*] " << autosprintf(_("Status: %s"), mOwner->SysLoadName()) << "\r\n";
 	os << " [*] " << autosprintf(_("Users: %d of %d"), mOwner->mUserCountTot, mOwner->mC.max_users_total) << "\r\n";
@@ -889,7 +886,10 @@ int cDCConsole::CmdUInfo(istringstream &cmd_line, cConnDC *conn)
 	os << " [*] " << autosprintf(_("Client TLS: %s"), (conn->mpUser->GetMyFlag(eMF_TLS) ? _("Yes") : _("No"))) << "\r\n";
 	os << " [*] " << autosprintf(_("Client NAT: %s"), (conn->mpUser->GetMyFlag(eMF_NAT) ? _("Yes") : _("No"))) << "\r\n";
 	os << " [*] " << autosprintf(_("Client IPv6: %s"), (conn->mAddrIP6.size() ? _("Yes") : _("No"))) << "\r\n";
-	os << " [*] " << autosprintf(_("FDCX chain: %s"), ((conn->mFeatures & eSF_FDCX) ? _("Yes") : _("No"))) << "\r\n";
+
+	if (!mOwner->mC.disable_fdcx)
+		os << " [*] " << autosprintf(_("FDCX address: %s"), (conn->mFdcxAddr.size() ? ("fdcx:" + conn->mFdcxAddr).c_str() : _("Not set"))) << "\r\n"; // note: payment link that clients can open
+
 	os << " [*] " << autosprintf(_("Client direct PM: %s"), ((conn->mFeatures & eSF_CCPM) ? _("Yes") : _("No"))) << "\r\n";
 	os << " [*] " << autosprintf(_("Client avatar: %s"), (conn->mAvatar.size() ? _("Yes") : _("No"))) << "\r\n";
 	os << " [*] " << autosprintf(_("Share: %s"), convertByte(conn->mpUser->mShare).c_str()) << "\r\n";
