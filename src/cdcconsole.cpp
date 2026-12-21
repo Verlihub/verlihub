@@ -793,18 +793,18 @@ int cDCConsole::CmdRInfo(istringstream &cmd_line, cConnDC *conn)
 	os << " [*] " << _("Credits") << ":\r\n\r\n";
 	os << "\t" << _("We would like to thank everyone in our support hub for their input and valuable support and of course everyone who continues to use this great hub software.") << "\r\n\r\n";
 	os << " [*] " << _("Links") << ":\r\n\r\n";
-	os << "\t" << _("Website") << ": https://github.com/verlihub\r\n";
-	os << "\t" << "Git" << ": https://github.com/verlihub/verlihub\r\n";
+	os << "\t" << "Git" << ": https://github.com/verlihub\r\n";
 	os << "\t" << _("Wiki") << ": https://github.com/verlihub/verlihub/wiki\r\n";
 	os << "\t" << _("Crash") << ": https://crash.verlihub.net\r\n";
 	os << "\t" << _("Translate") << ": https://explore.transifex.com/feardc/verlihub\r\n";
 	os << "\t" << "Ledokol" << ": https://ledo.feardc.net\r\n";
 	os << "\t" << "MMDB" << ": https://ledo.feardc.net/mmdb\r\n";
 	os << "\t" << _("Hublist") << ": https://te-home.net/?do=hublist\r\n";
+	os << "\t" << "FDCX" << ": https://feardc.net\r\n";
 	os << "\t" << _("Support") << ": nmdcs://hub.verlihub.net:7777\r\n\r\n";
 	os << " [*] " << _("Donation") << ":\r\n\r\n";
-	os << "\tPayPal: https://www.paypal.com/paypalme/feardc\r\n";
-	os << "\t" << _("Donators") << ": Deivis (100 EUR), Captain (30 EUR)\r\n";
+	os << "\t" << "PayPal" << ": https://www.paypal.com/paypalme/feardc\r\n";
+	os << "\t" << "FDCX" << ": fdcx:fdcx1qut99swa3fjex4rc48jps2xgnk5z6n0hhqwx3d4\r\n";
 
 	mOwner->DCPublicHS(os.str(), conn);
 	return 1;
