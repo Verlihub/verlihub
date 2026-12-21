@@ -38,7 +38,7 @@ External TLS proxy is still supported, it sends real address of user with `$MyIP
   * MMDB: https://ledo.feardc.net/mmdb
   * Hublist: https://te-home.net/?do=hublist
   * FDCX: https://feardc.net
-  * Support: nmdcs://hub.verlihub.net:7777
+  * Support: [nmdcs://hub.verlihub.net:7777](nmdcs://hub.verlihub.net:7777)
 
 # Donation
 
